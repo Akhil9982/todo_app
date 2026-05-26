@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Todo App</title>
+  </head>
+  <body>
+    <div
+      class="homepage flex flex-col gap-5 justify-center items-center w-screen"
+    >
+      <header id="todo-header" class="w-[40%] -ml-20 mt-3">
+        <div class="head">
+          <h1 class="text-4xl">Todo's</h1>
+        </div>
+      </header>
+      <main class="w-full flex justify-center">
+        <section
+          id="tasks-container"
+          class="tasks-container hidden mt-5 flex-col gap-3 w-full max-w-md"
+        >
+        </section>
+        <section
+          id="no-tasks"
+          class="no-tasks flex flex-col justify-center items-center"
+        >
+          <div class="flex flex-col justify-center items-center w-full">
+            <img
+              src="assets/task management.svg"
+              alt="No Tasks"
+              class="w-80 h-80"
+            />
+            <span class="text-gray-600 text-sm">No Tasks Added Yet</span>
+          </div>
+        </section>
+      </main>
+      <section
+        id="addTaskFormContainer"
+        class="flex-col w-sm justify-center items-center bg-indigo-100 p-5 rounded-2xl hidden"
+      >
+        <form name="addTaskForm" class="w-full">
+          <div class="mb-4 flex justify-between">
+            <h1 class="text-4xl">Add Todo</h1>
+            <button id="close" class="cursor-pointer">
+              <i class="fa-regular fa-circle-xmark"></i>
+            </button>
+          </div>
+          <div class="flex flex-col gap-1 mb-1">
+            <label for="todoInput">To-do</label>
+            <input
+              required
+              id="todoInput"
+              type="text"
+              class="border-gray-400 border p-2.5"
+              placeholder="What needs to be done?"
+            />
+          </div>
+          <div class="flex flex-col gap-1.5 my-3 w-full">
+            <label for="label" class="text-sm font-medium text-gray-700">
+              Label
+            </label>
+            <select
+              required
+              id="label"
+              class="block w-full cursor-pointer rounded border border-gray-300 text-sm py-2.5 px-2 text-gray-700"
+            >
+              <option value="" disabled selected>Select a Label</option>
+              <option value="Home">Home</option>
+              <option value="Food">Food</option>
+              <option value="Music">Music</option>
+            </select>
+          </div>
+          <!-- Priority Slider -->
+          <div class="w-full">
+            <!-- Label -->
+            <label
+              for="priority"
+              class="mb-2 block text-sm font-medium text-gray-700 select-none"
+            >
+              Priority
+            </label>
+            <!-- Slider Wrapper -->
+            <div class="relative flex items-center h-6">
+              <!-- Track -->
+              <div
+                class="absolute inset-x-0 h-0.5 bg-gray-300 pointer-events-none"
+              ></div>
+              <!-- Tick Marks -->
+              <div
+                class="absolute inset-x-0 flex justify-between pointer-events-none"
+              >
+                <span
+                  class="size-2 rounded-full border border-gray-300 bg-white"
+                ></span>
+                <span
+                  class="size-2 rounded-full border border-gray-300 bg-white"
+                ></span>
+                <span
+                  class="size-2 rounded-full border border-gray-300 bg-white"
+                ></span>
+              </div>
+              <!-- Range Input -->
+              <input
+                id="priority"
+                type="range"
+                min="0"
+                max="2"
+                step="1"
+                value="0"
+                class="priority-slider absolute h-full w-full cursor-pointer appearance-none bg-transparent focus:outline-none"
+              />
+            </div>
+            <!-- Labels -->
+            <div
+              class="mt-2 flex justify-between text-xs text-gray-500 select-none"
+            >
+              <span>Low</span>
+              <span>Medium</span>
+              <span>High</span>
+            </div>
+          </div>
+          <div>
+            <button class="p-2.5 w-full rounded mt-5 text-white bg-blue-600">
+              Done
+            </button>
+          </div>
+        </form>
+      </section>
+      <footer>
+        <div class="flex flex-col items-center mt-10 mb-10">
+          <button
+            id="addTaskBtn"
+            class="p-5 bg-blue-600 rounded-full text-center cursor-pointer transition-transform duration-300 hover:rotate-90 hover:scale-95 hover:ease-in-out text-white"
+            type="button"
+          >
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
